@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Portfolio Management</title>
+<link rel="stylesheet" href="resources/css/portfolio.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="desktop">
+        <div id="portfoliosTableBody" class="portfolio-grid"></div>
+    </div>
+
+    <div class="taskbar">
+
+        <div class="start-button">
+            <img src="resources/images/start.png" alt="Start" style="height:70px;">
+        </div>
+
+        <div class="taskbar-items" style="display:flex;align-items:center;gap:10px;margin-left:-500px;">
+            <img src="resources/images/paint.png" alt="paint" style="height:70px;">
+        </div>
+
+        <h3>Portfolio Management</h3>
+
+        <div class="clock">Loading...</div>
+
+    </div>
+
+    <div class="start-menu" id="startMenu" style="display:none;">
+
+        <button onclick="window.location.href='dashboard.html'">Dashboard</button>
+        <button onclick="window.location.href='subject.html'">Subject</button>
+        <button onclick="window.location.href='portfolio.html'">My Project</button>
+
+        <button onclick="logoutConfirm()">
+            <img src="resources/images/logoff.jpg" class="logoff-icon"> Logoff
+        </button>
+
+        <input type="text" id="searchInput" placeholder="Search...">
+
+    </div>
+
+</div>
+
+
+<div id="portfolioDetailsPopup" class="popup" style="display:none;">
+
+    <div class="popup-header">
+        <span id="popupClose" class="popup-close" onclick="closePopup()">×</span>
+        <h2 id="detailTitle">Portfolio Details</h2>
+    </div>
+
+    <div id="portfolioDetailsContainer">
+
+        <div id="profileSection" class="profile-section">
+            <img id="popupProfileImage" src="resources/images/default.jpg">
+            <h3 id="popupName">Portfolio Owner</h3>
+        </div>
+
+        <div id="subCategoryButtons">
+
+            <button onclick="openSubcategoryWindow('Education')">Education</button>
+            <button onclick="openSubcategoryWindow('Experience')">Experience</button>
+            <button onclick="openSubcategoryWindow('Skills')">Skills</button>
+            <button onclick="openSubcategoryWindow('Projects')">Projects</button>
+            <button onclick="openSubcategoryWindow('About Me')">About Me</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div id="logoutModal" class="custom-modal">
+
+    <div class="modal-content logout-xp">
+
+        <div class="xp-header">
+            <span>Logging Off...</span>
+            <img src="resources/images/windowsxp.png" class="win-logo">
+        </div>
+
+        <div class="xp-body" onclick="logout()">
+            <img src="resources/images/shutdown.png" class="user-icon">
+            <p>Log Out</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="resources/js/portfolio.js"></script>
+
+<script>
+
+window.onclick = function(event) {
+
+    const logoutModal = document.getElementById('logoutModal');
+
+    if(event.target === logoutModal){
+        logoutModal.style.display="none";
+    }
+
+}
+
+document.querySelector('.start-button').addEventListener('click',function(){
+
+    const menu=document.getElementById('startMenu');
+
+    menu.style.display=menu.style.display==='none'?'block':'none';
+
+});
+
+function logoutConfirm(){
+    document.getElementById('logoutModal').style.display='block';
+}
+
+function logout(){
+    window.location.href='logout.html';
+}
+
+function updateClock(){
+
+    const clockElement=document.querySelector('.clock');
+    const now=new Date();
+
+    let hours=now.getHours();
+    const minutes=now.getMinutes();
+    const ampm=hours>=12?'PM':'AM';
+
+    hours=hours%12||12;
+
+    const paddedMinutes=minutes.toString().padStart(2,'0');
+
+    clockElement.textContent=`${hours}:${paddedMinutes} ${ampm}`;
+
+}
+
+updateClock();
+setInterval(updateClock,1000);
+
+</script>
+
+</body>
+</html>
